@@ -1,29 +1,29 @@
-package com.kingshuk.corejava.algorithms.stack.usecases.stringreverser;
+package com.kingshuk.corejava.algorithms.stack.usecases;
 
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
-public class StackWithLinkedList {
+public class StackWithLinkedList<T> {
     private int length;
-    private ListNode top;
+    private GenericListNode<T> top;
 
-    public void push(char data) {
-        ListNode listNode = ListNode.builder()
+    public void push(T data) {
+        GenericListNode<T> genericListNode = GenericListNode.<T>builder()
                 .val(data)
                 .next(top)
                 .build();
 
-        top = listNode;
+        top = genericListNode;
         length++;
     }
 
     public void printStack() {
         if (this.isEmpty()) {
             System.out.println("Stack is empty");
-            throw new RuntimeException("Stack is empty");
+//            throw new RuntimeException("Stack is empty");
         }
 
-        ListNode currentNode = top;
+        GenericListNode<T> currentNode = top;
         System.out.println("==============================");
         while (currentNode != null) {
             System.out.println(currentNode);
@@ -31,18 +31,18 @@ public class StackWithLinkedList {
         }
     }
 
-    public char pop() {
+    public T pop() {
         if (this.isEmpty()) {
             System.out.println("Stack is empty");
             throw new RuntimeException("Stack is empty");
         }
-        char result = top.getVal();
+        T result = top.getVal();
         top = top.getNext();
         length--;
         return result;
     }
 
-    public char peek() {
+    public T peek() {
         if (this.isEmpty()) {
             System.out.println("Stack is empty");
             throw new RuntimeException("Stack is empty");
